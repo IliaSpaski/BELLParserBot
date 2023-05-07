@@ -1,0 +1,9 @@
+{
+    "telegram": {
+        "masters": [1],
+        "token": "42:NeverGonnaGiveYouUp",
+        "chat": -42,
+        "link": "https://t.me/nac_bell_bot",
+        "mentions": "@difhel @wg900"
+    }
+}
