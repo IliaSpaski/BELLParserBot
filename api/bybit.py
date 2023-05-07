@@ -17,12 +17,15 @@ class ByBitAPI(API):
             )
             .get("result", {})
             .get("list", [{}])
-        )[0]
-
+        )
+        req = (len(req) > 0 and req[0]) or {}
+        price = req.get("lastPrice", None)
+        bid = req.get("bid1Price", None)
+        ask = req.get("ask1Price", None)
         return {
-            "price": float(req.get("lastPrice", None)),
-            "bid": req.get("bid1Price", None),
-            "ask": req.get("ask1Price", None),
+            "price": float(price) if price is not None else None,
+            "bid": float(bid) if price is not None else None,
+            "ask": float(ask) if price is not None else None,
         }
 
     def _request_get(self, endpoint: str, params: dict[str, Any] = {}):

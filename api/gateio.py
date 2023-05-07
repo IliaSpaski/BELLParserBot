@@ -11,11 +11,16 @@ class GateIoAPI(API):
     def get_course(self, currency_from: str, currency_to: str) -> float | None:
         cur_pair = currency_from + "_" + currency_to
         # Docs: https://www.gate.io/docs/developers/apiv4/en/#get-details-of-a-specifc-currency-pair
-        req = self._request_get(f"/api/v4/spot/tickers?currency_pair={cur_pair}")[0]
+        req = self._request_get(f"/api/v4/spot/tickers?currency_pair={cur_pair}")
+        req = (len(req) > 0 and "message" not in req and req[0]) or {}
         bid = req.get("highest_bid", None)
         ask = req.get("lowest_ask", None)
         price = req.get("last", None)
-        return {"price": float(price), "bid": float(bid), "ask": float(ask)}
+        return {
+            "price": float(price) if price is not None else None,
+            "bid": float(bid) if price is not None else None,
+            "ask": float(ask) if price is not None else None,
+        }
 
     def _request_get(self, endpoint: str, params: dict[str, Any] = {}):
         return super()._request_get(endpoint, params)

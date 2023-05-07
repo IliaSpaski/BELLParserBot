@@ -1,10 +1,13 @@
-from api.kucoin import KucoinAPI
-from api.huobiglobal import HuobiGlobalAPI
-from api.mexc import MEXCAPI
-from api.gateio import GateIoAPI
-from api.binance import BinanceAPI
-from api.okx import OKXAPI
-from api.bybit import ByBitAPI
+from api import (
+    KucoinAPI,
+    HuobiGlobalAPI,
+    MEXCAPI,
+    GateIoAPI,
+    BinanceAPI,
+    OKXAPI,
+    ByBitAPI,
+)
+
 
 k = KucoinAPI()
 h = HuobiGlobalAPI()
@@ -15,14 +18,17 @@ o = OKXAPI()
 by = ByBitAPI()
 
 
-symbol = ("ETH", "USDT")
-print("Kucoin ETH-USDT", k.get_course(*symbol))
-print("HuobiGlobal ETH-USDT", h.get_course(*symbol))
-print("MEXC ETH-USDT", m.get_course(*symbol))
-print("GateIo ETH-USDT", g.get_course(*symbol))
-print("Binance ETH-USDT", b.get_course(*symbol))
-print("OKX ETH-USDT", o.get_course(*symbol))
-print("ByBit ETH-USDT", by.get_course(*symbol))
+symbols = [("ETH", "USDT"), ("BTC", "USDT"), ("XLM", "USDT"), ("GALAX", "USDT"), ("TRX", "USDT"), ("SOL", "USDT")]
+
+for symbol in symbols:
+    print(f"Kucoin {symbol}", k.get_course(*symbol))
+    print(f"HuobiGlobal {symbol}", h.get_course(*symbol))
+    print(f"MEXC {symbol}", m.get_course(*symbol))
+    print(f"GateIo {symbol}", g.get_course(*symbol))
+    print(f"Binance {symbol}", b.get_course(*symbol))
+    print(f"OKX {symbol}", o.get_course(*symbol))
+    print(f"ByBit {symbol}", by.get_course(*symbol))
+
 
 
 # print("Kucoin BTC-ETH", k.get_course("BTC", "ETH"))

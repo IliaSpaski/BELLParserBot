@@ -18,7 +18,11 @@ class BinanceAPI(API):
         price = self._request_get(f"/api/v3/ticker/price?symbol={cur_pair}").get(
             "price", None
         )
-        return {"price": float(price), "bid": float(bid), "ask": float(ask)}
+        return {
+            "price": float(price) if price is not None else None,
+            "bid": float(bid) if price is not None else None,
+            "ask": float(ask) if price is not None else None,
+        }
 
     def _request_get(self, endpoint: str, params: dict[str, Any] = {}):
         return super()._request_get(endpoint, params)

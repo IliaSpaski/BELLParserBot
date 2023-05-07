@@ -15,7 +15,11 @@ class MEXCAPI(API):
         req1 = self._request_get("/api/v3/depth", {"symbol": cur_pair})
         bid = req1.get("bids", [[None]])[0][0]
         ask = req1.get("asks", [[None]])[0][0]
-        return {"price": float(price), "bid": float(bid), "ask": float(ask)}
+        return {
+            "price": float(price) if price is not None else None,
+            "bid": float(bid) if price is not None else None,
+            "ask": float(ask) if price is not None else None,
+        }
 
     def _request_get(self, endpoint: str, params: dict[str, Any] = {}):
         return super()._request_get(endpoint, params)

@@ -14,11 +14,13 @@ class KucoinAPI(API):
         req = self._request_get(
             f"/api/v1/market/orderbook/level1?symbol={cur_pair}"
         ).get("data", {})
-
+        price = req.get("price", None)
+        bid = req.get("bestBid", None)
+        ask = req.get("bestAsk", None)
         return {
-            "price": req.get("price", None),
-            "bid": req.get("bestBid", None),
-            "ask": req.get("bestAsk", None),
+            "price": float(price) if price is not None else None,
+            "bid": float(bid) if price is not None else None,
+            "ask": float(ask) if price is not None else None,
         }
 
     def _request_get(self, endpoint: str, params: dict[str, Any] = {}):
