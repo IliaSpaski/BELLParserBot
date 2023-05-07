@@ -42,6 +42,7 @@ async def command_start_handler(message: Message) -> None:
     """
     This handler receive messages with `/start` command
     """
+    # print(message)
     year = datetime.now().year
     # Most event objects have aliases for API methods that can be called in events' context
     # For example if you want to answer to incoming message you can use `message.answer(...)` alias
