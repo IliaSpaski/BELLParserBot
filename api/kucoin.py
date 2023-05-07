@@ -3,7 +3,7 @@ from .scheme import API
 
 
 class KucoinAPI(API):
-    def __init__(self, token: str) -> None:
+    def __init__(self, token: str | None = None) -> None:
         super().__init__(
             name="Kucoin", token=token, api_base_url="https://api.kucoin.com"
         )

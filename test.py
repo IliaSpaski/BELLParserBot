@@ -6,22 +6,23 @@ from api.binance import BinanceAPI
 from api.okx import OKXAPI
 from api.bybit import ByBitAPI
 
-k = KucoinAPI("")
-h = HuobiGlobalAPI("")
-m = MEXCAPI("")
-g = GateIoAPI("")
-b = BinanceAPI("")
-o = OKXAPI("")
-by = ByBitAPI("")
+k = KucoinAPI()
+h = HuobiGlobalAPI()
+m = MEXCAPI()
+g = GateIoAPI()
+b = BinanceAPI()
+o = OKXAPI()
+by = ByBitAPI()
 
 
-print("Kucoin ETH-USDT", k.get_course("ETH", "USDT"))
-print("HuobiGlobal ETH-USDT", h.get_course("eth", "usdt"))
-print("MEXC ETH-USDT", m.get_course("ETH", "USDT"))
-print("GateIo ETH-USDT", g.get_course("ETH", "USDT"))
-print("Binance ETH-USDT", b.get_course("ETH", "USDT"))
-print("OKX ETH-USDT", o.get_course("ETH", "USDT"))
-print("ByBit ETH-USDT", by.get_course("ETH", "USDT"))
+symbol = ("ETH", "USDT")
+print("Kucoin ETH-USDT", k.get_course(*symbol))
+print("HuobiGlobal ETH-USDT", h.get_course(*symbol))
+print("MEXC ETH-USDT", m.get_course(*symbol))
+print("GateIo ETH-USDT", g.get_course(*symbol))
+print("Binance ETH-USDT", b.get_course(*symbol))
+print("OKX ETH-USDT", o.get_course(*symbol))
+print("ByBit ETH-USDT", by.get_course(*symbol))
 
 
 # print("Kucoin BTC-ETH", k.get_course("BTC", "ETH"))

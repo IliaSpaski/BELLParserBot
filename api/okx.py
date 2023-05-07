@@ -3,7 +3,7 @@ from .scheme import API
 
 
 class OKXAPI(API):
-    def __init__(self, token: str) -> None:
+    def __init__(self, token: str | None = None) -> None:
         super().__init__(name="OKX", token=token, api_base_url="https://www.okx.com")
 
     def get_course(self, currency_from: str, currency_to: str) -> float | None:

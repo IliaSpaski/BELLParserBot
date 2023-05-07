@@ -3,7 +3,7 @@ import requests
 
 
 class API:
-    def __init__(self, name: str, token: str, api_base_url: str) -> None:
+    def __init__(self, name: str, token: str | None, api_base_url: str) -> None:
         self.name = name
         self.token = token
         self.api_base_url = api_base_url

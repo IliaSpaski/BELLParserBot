@@ -3,7 +3,7 @@ from .scheme import API
 
 
 class ByBitAPI(API):
-    def __init__(self, token: str) -> None:
+    def __init__(self, token: str | None = None) -> None:
         super().__init__(
             name="ByBit", token=token, api_base_url="https://api.bybit.com"
         )

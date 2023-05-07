@@ -3,7 +3,7 @@ from .scheme import API
 
 
 class HuobiGlobalAPI(API):
-    def __init__(self, token: str) -> None:
+    def __init__(self, token: str | None = None) -> None:
         super().__init__(
             name="HuobiGlobal",
             token=token,
@@ -11,7 +11,7 @@ class HuobiGlobalAPI(API):
         )
 
     def get_course(self, currency_from: str, currency_to: str) -> float | None:
-        cur_pair = currency_from + currency_to
+        cur_pair = (currency_from + currency_to).lower()
         # Docs: https://huobiapi.github.io/docs/spot/v1/en/#get-the-last-trade
         req = (
             self._request_get("trade", {"symbol": cur_pair})
