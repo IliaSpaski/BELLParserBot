@@ -64,15 +64,15 @@ def get_mail_message() -> str:
         For each token we get its prices on the exchanges and calculate the profit for each prices pairs
         """
         results = [API.get_course(*symbol) for API in API_LISTS] # the prices
-        prices = [(get_exchange_name(x, results), x["price"], symbol) for x in results]
+        prices = [(get_exchange_name(x, results), x, symbol) for x in results]
         # list: [..(exchange_name: str, price: float | None, symbol: str)]
         # iterate through combinations
         for c in itertools.combinations(prices, 2):
-            if None in [c[0][1], c[1][1]]: # if None in prices we can't calculate the profit because at least one exchange doesn't sell it
+            if None in [c[0][1]["price"], c[1][1]["price"]]: # if None in prices we can't calculate the profit because at least one exchange doesn't sell it
                 continue
-            c = list(sorted(c, key=lambda x: x[1])) # this guarantees that price_1 <= price_2 in the pair
-            if (profit := (c[1][1] * 100 / c[0][1])) >= 100: # * 100 for fix non-integer division issues
-                MESSAGE += "-" * 5 + f"\n<b>Symbol:</b> {c[0][2][0]}\n<b>Method:</b> {c[0][0]}({c[0][1]}$) -> {c[1][0]}({c[1][1]}$)\n<b>Profit:</b> {profit}%\n\n"
+            c = list(sorted(c, key=lambda x: x[1]["price"])) # this guarantees that price_1 <= price_2 in the pair
+            if (profit := (c[1][1]["price"] * 100 / c[0][1]["price"])) >= 100: # * 100 for fix non-integer division issues
+                MESSAGE += "-" * 5 + f"\n<b>Symbol:</b> {'в сравнении с курсом'.join(c[0][2])}\n<b>Method:</b> {c[0][0]}({c[0][1]}$) -> {c[1][0]}({c[1][1]}$)\n<b>BID/ASK ({c[0][0]}):</b> {c[0][1]['bid']}/{c[0][1]['ask']}\n<b>BID/ASK ({c[1][0]}):</b> {c[1][1]['bid']}/{c[1][1]['ask']}\n<b>Profit:</b> {profit - 100}%\n\n"
     
 
     return MESSAGE
@@ -84,6 +84,6 @@ def send_tg_message(chat: int, token: str, msg: str) -> None:
         "text": msg,
         "parse_mode": "html"
     })
-    # print(r.text)
+    print(r.text)
 
 # send_tg_message(-1001941168480, "6196400766:neverGonnaGiveYouUp", "Ку лох")
