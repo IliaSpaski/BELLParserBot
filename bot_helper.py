@@ -14,7 +14,9 @@ from api import (
     OKXAPI,
     ByBitAPI,
 )
+from tokens import tokens
 from datetime import datetime
+import itertools
 
 
 k = KucoinAPI()
@@ -46,3 +48,30 @@ def get_pair(symbol: list[str]) -> str:
     except Exception as e:
         # raise e
         return "🔴 Ошибка"
+    
+
+def get_mail_message() -> str:
+    API_LISTS = [k, h, m, g, b, o, by] # list with instances of APIs classes
+    EXCHANGE_NAMES = ["Kucoin", "HuobiGlobal", "MEXC", "GateIO", "Binance", "OKX", "ByBit"] # list with exchanges' names (the order helps to recover the text message)
+    MESSAGE = "" # string with the return value
+
+    def get_exchange_name(x: dict, results: list[dict]):
+        return EXCHANGE_NAMES[results.index(x)]
+    
+    for symbol in tokens:
+        """
+        For each token we get its prices on the exchanges and calculate the profit for each prices pairs
+        """
+        results = [API.get_course(*symbol) for API in API_LISTS] # the prices
+        prices = [(get_exchange_name(x, results), x["price"], symbol) for x in results]
+        # list: [..(exchange_name: str, price: float | None, symbol: str)]
+        # iterate through combinations
+        for c in itertools.combinations(prices, 2):
+            if None in [c[0][1], c[1][1]]: # if None in prices we can't calculate the profit because at least one exchange doesn't sell it
+                continue
+            c = list(sorted(c, key=lambda x: x[1])) # this guarantees that price_1 <= price_2 in the pair
+            if (profit := (c[1][1] * 100 / c[0][1])) >= 100: # * 100 for fix non-integer division issues
+                MESSAGE += "-" * 5 + f"<b>Symbol:</b> {c[0][2]}\n<b>Method:</b> {c[0][0]}({c[0][1]}) -> {c[1][0]}({c[1][1]})\n<b>Profit:</b> {profit}%\n\n"
+    
+
+    return MESSAGE

@@ -3,9 +3,7 @@ import logging
 import config
 import threading
 import time
-from bot_helper import get_pair
-from tokens import tokens
-from itertools import combinations
+from bot_helper import get_pair, get_mail_message
 
 from api import (
     KucoinAPI,
@@ -31,6 +29,7 @@ CONFIG = config.Config()
 TG = CONFIG.get("telegram")
 MASTERS = TG["masters"]
 TOKEN = TG["token"]
+CHAT = TG["chat"]
 
 # All handlers should be attached to the Router (or Dispatcher)
 dispatcher = Dispatcher()
@@ -41,7 +40,7 @@ async def database_transaction_middleware(
     event: Update,
     data: dict[str, Any]
 ) -> Any:
-    if data["event_chat"].id in MASTERS:
+    if data["event_chat"].id in MASTERS or True:
         return await handler(event, data)
     return False
 
@@ -83,6 +82,11 @@ async def command_start_handler(message: Message) -> None:
 @dispatcher.message(Command(commands=["is_alive"]))
 async def command_is_alive_handler(message: Message) -> None:
     await message.answer("🟢 В работе")
+
+
+@dispatcher.message(Command(commands=["get_chat_id"]))
+async def command_is_alive_handler(message: Message) -> None:
+    await message.answer(str(message.chat.id))
 
 
 @dispatcher.message(Command(commands=["get"]))
@@ -128,8 +132,24 @@ async def main() -> None:
     await dispatcher.start_polling(bot)
 
 
+# функция, которая будет выполняться в фоновом режиме
+def start_background_task():
+    # while True:
+    print("старт нах")
+    msg = get_mail_message()
+    print("ура пиздец получили результат", msg)
+    if msg:
+        bot.send_message(CHAT, msg)
+        print("отправили х")
+    else:
+        print("не отправили х")
+        # time.sleep(10)
+
+
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
+    # запуск функции в отдельном потоке
+    threading.Thread(target=start_background_task).start()
     asyncio.run(main())
 
 
@@ -139,41 +159,9 @@ if __name__ == "__main__":
 
 
 # insert your Telegram Bot API token here
-bot = Bot("TOKEN")
-
-k = KucoinAPI()
-h = HuobiGlobalAPI()
-m = MEXCAPI()
-g = GateIoAPI()
-b = BinanceAPI()
-o = OKXAPI()
-by = ByBitAPI()
-
-API_LISTS = [k, h, m, g, b, o, by]
-EXCHANGE_NAMES = ["Kucoin", "HuobiGlobal", "MEXC", "GateIO", "Binance", "OKX", "ByBit"]
+# bot = Bot("TOKEN")
 
 
-# функция, которая будет выполняться в фоновом режиме
-def start_background_task():
-    while True:
-        for symbol in tokens:
-            results = [API.get_course(*symbol) for API in API_LISTS]
-            prices = [(get_exchange_name(x, results), x["price"], symbol) for x in results]
-
-            # iterate through combinations
-            for c in combinations(prices, 2):
-                if None in [c[0][1], c[1][1]]:
-                    # at least one price is not defined
-                    continue
-                c = list(sorted(c, key=lambda x: x[1]))
-                if c[1][1] * 100 / c[0][1] >= 103:
-                    # send message to Telegram
-                    message = f"{c[0][0]}({c[0][1]}) -> {c[1][0]}({c[1][1]})\nSymbol: {c[0][2]}"
-                    # Обязательно замените "your_telegram_bot_api_token_here"на свой фактический токен Telegram Bot API и "your_chat_id_here"идентификатор чата, в котором вы хотите получать уведомления.
-                    bot.send_message(chat_id="your_chat_id_here", text=message)
-
-        time.sleep(60)
 
 
-# запуск функции в отдельном потоке
-threading.Thread(target=start_background_task).start()
+
