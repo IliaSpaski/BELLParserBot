@@ -3,7 +3,7 @@ import logging
 import config
 import threading
 import time
-from bot_helper import get_pair, get_mail_message
+from bot_helper import get_pair, get_mail_message, send_tg_message
 
 from api import (
     KucoinAPI,
@@ -134,16 +134,16 @@ async def main() -> None:
 
 # функция, которая будет выполняться в фоновом режиме
 def start_background_task():
-    # while True:
-    print("старт нах")
-    msg = get_mail_message()
-    print("ура пиздец получили результат", msg)
-    if msg:
-        bot.send_message(CHAT, msg)
-        print("отправили х")
-    else:
-        print("не отправили х")
-        # time.sleep(10)
+    print("started parsing")
+    while True:
+        msg = get_mail_message()
+        print("got data")
+        if msg:
+            send_tg_message(CHAT, TOKEN, msg)
+            # bot.send_message(CHAT, msg)
+        else:
+            print("got data is empty")
+            # time.sleep(10)
 
 
 if __name__ == "__main__":

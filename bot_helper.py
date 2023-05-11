@@ -1,3 +1,4 @@
+import requests
 """
 File with bot helpers functions
 
@@ -75,3 +76,13 @@ def get_mail_message() -> str:
     
 
     return MESSAGE
+
+
+def send_tg_message(chat: int, token: str, msg: str) -> None:
+    r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json={
+        "chat_id": chat,
+        "text": msg
+    })
+    # print(r.text)
+
+# send_tg_message(-1001941168480, "6196400766:neverGonnaGiveYouUp", "Ку лох")
