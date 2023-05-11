@@ -37,13 +37,13 @@ def get_pair(symbol: list[str]) -> str:
     try:
         res = f"<b>Курс {'-'.join(symbol)} на биржах:</b>" + "\n"
         res += "<u>Биржа</u> | <u>Price</u> | <u>Ask</u> | <u>Bid</u>" + "\n"
-        res += f"Kucoin         | {beautify(k.get_course(*symbol))}" + "\n"
+        res += f"Kucoin           | {beautify(k.get_course(*symbol))}" + "\n"
         res += f"HuobiGlobal | {beautify(h.get_course(*symbol))}" + "\n"
-        res += f"MEXC           | {beautify(m.get_course(*symbol))}" + "\n"
-        res += f"GateIo         | {beautify(g.get_course(*symbol))}" + "\n"
-        res += f"Binance        | {beautify(b.get_course(*symbol))}" + "\n"
-        res += f"OKX            | {beautify(o.get_course(*symbol))}" + "\n"
-        res += f"ByBit          | {beautify(by.get_course(*symbol))}"
+        res += f"MEXC             | {beautify(m.get_course(*symbol))}" + "\n"
+        res += f"GateIo           | {beautify(g.get_course(*symbol))}" + "\n"
+        res += f"Binance          | {beautify(b.get_course(*symbol))}" + "\n"
+        res += f"OKX              | {beautify(o.get_course(*symbol))}" + "\n"
+        res += f"ByBit            | {beautify(by.get_course(*symbol))}"
         res += f"\n<b>Последнее обновление: </b>{datetime.now().strftime('%H:%M:%S')}"
         return res
     except Exception as e:
@@ -71,7 +71,7 @@ def get_mail_message() -> str:
             if None in [c[0][1]["price"], c[1][1]["price"]]: # if None in prices we can't calculate the profit because at least one exchange doesn't sell it
                 continue
             c = list(sorted(c, key=lambda x: x[1]["price"])) # this guarantees that price_1 <= price_2 in the pair
-            if (profit := (c[1][1]["price"] * 100 / c[0][1]["price"])) >= 101: # * 100 for fix non-integer division issues
+            if (profit := (c[1][1]["price"] * 100 / c[0][1]["price"])) >= 103: # * 100 for fix non-integer division issues
 
                 MESSAGE += "-" * 5 + f"\n<b>🔔</b> {'-'.join(c[0][2])} [{profit - 100}%] \n\nPRICE / BID / ASK\nBUY: {c[0][0]} | ({c[0][1]}$)\nSELL: {c[1][0]} | ({c[1][1]}$)\n\n"
 
