@@ -72,7 +72,7 @@ async def command_start_handler(message: Message) -> None:
 • <u>/is_alive</u> - бот ответит, если сейчас работает
 • <u>/get A B?</u> - курс валюты A к B на поддерживаемых биржах.
     <i>Например:
-    /get BTC ETH - вернет курс BTC к ETH
+    /get ETH BTC - вернет курс BTC к ETH
     /get BTC - вернет курс BTC к USDT (по умолчанию)</i>
     
 <b>© NAC Team, 2023-{year}</b>
