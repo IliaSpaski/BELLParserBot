@@ -72,7 +72,7 @@ def get_mail_message() -> str:
                 continue
             c = list(sorted(c, key=lambda x: x[1])) # this guarantees that price_1 <= price_2 in the pair
             if (profit := (c[1][1] * 100 / c[0][1])) >= 100: # * 100 for fix non-integer division issues
-                MESSAGE += "-" * 5 + f"<b>Symbol:</b> {c[0][2]}\n<b>Method:</b> {c[0][0]}({c[0][1]}) -> {c[1][0]}({c[1][1]})\n<b>Profit:</b> {profit}%\n\n"
+                MESSAGE += "-" * 5 + f"\n<b>Symbol:</b> {c[0][2][0]}\n<b>Method:</b> {c[0][0]}({c[0][1]}$) -> {c[1][0]}({c[1][1]}$)\n<b>Profit:</b> {profit}%\n\n"
     
 
     return MESSAGE
@@ -81,7 +81,8 @@ def get_mail_message() -> str:
 def send_tg_message(chat: int, token: str, msg: str) -> None:
     r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json={
         "chat_id": chat,
-        "text": msg
+        "text": msg,
+        "parse_mode": "html"
     })
     # print(r.text)
 
