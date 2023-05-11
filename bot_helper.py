@@ -71,8 +71,11 @@ def get_mail_message() -> str:
             if None in [c[0][1]["price"], c[1][1]["price"]]: # if None in prices we can't calculate the profit because at least one exchange doesn't sell it
                 continue
             c = list(sorted(c, key=lambda x: x[1]["price"])) # this guarantees that price_1 <= price_2 in the pair
-            if (profit := (c[1][1]["price"] * 100 / c[0][1]["price"])) >= 100: # * 100 for fix non-integer division issues
-                MESSAGE += "-" * 5 + f"\n<b>Symbol:</b> {'в сравнении с курсом'.join(c[0][2])}\n<b>Method:</b> {c[0][0]}({c[0][1]}$) -> {c[1][0]}({c[1][1]}$)\n<b>BID/ASK ({c[0][0]}):</b> {c[0][1]['bid']}/{c[0][1]['ask']}\n<b>BID/ASK ({c[1][0]}):</b> {c[1][1]['bid']}/{c[1][1]['ask']}\n<b>Profit:</b> {profit - 100}%\n\n"
+            if (profit := (c[1][1]["price"] * 100 / c[0][1]["price"])) >= 101: # * 100 for fix non-integer division issues
+
+                MESSAGE += "-" * 5 + f"\n<b>🔔</b> {'-'.join(c[0][2])} [{profit - 100}%] \n\nPRICE / BID / ASK\nBUY: {c[0][0]} | ({c[0][1]}$)\nSELL: {c[1][0]} | ({c[1][1]}$)\n\n"
+
+                # MESSAGE += "-" * 5 + f"\n<b>Symbol:</b> {' в сравнении с курсом '.join(c[0][2])}\n<b>Method:</b> {c[0][0]}({c[0][1]}$) -> {c[1][0]}({c[1][1]}$)\n<b>BID/ASK ({c[0][0]}):</b> {c[0][1]['bid']}/{c[0][1]['ask']}\n<b>BID/ASK ({c[1][0]}):</b> {c[1][1]['bid']}/{c[1][1]['ask']}\n<b>Profit:</b> {profit - 100}%\n\n"
     
 
     return MESSAGE
