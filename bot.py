@@ -134,15 +134,17 @@ async def main() -> None:
 
 # функция, которая будет выполняться в фоновом режиме
 def start_background_task():
-    print("started parsing")
+    print("I'm starting to parse the exchanges, get ready!")
     while True:
         msg = get_mail_message()
-        print("got data")
+        print("Received data, processing.....")
+        # got data
         if msg: 
             send_tg_message(CHAT, TOKEN, msg)
             # bot.send_message(CHAT, msg)
         else:
-            print("got data is empty")
+            print("The received data is empty, no matches were found, I start processing again.....") 
+            # got data is empty
             # time.sleep(10)
 
 
