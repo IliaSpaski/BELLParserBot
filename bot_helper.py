@@ -1,3 +1,10 @@
+"""
+File with bot helpers functions
+
+
+"""
+
+
 from api import (
     KucoinAPI,
     HuobiGlobalAPI,
