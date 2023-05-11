@@ -18,7 +18,7 @@ o = OKXAPI()
 by = ByBitAPI()
 
 
-symbols = [("ETH", "USDT"), ("BTC", "USDT"), ("XLM", "USDT"), ("GALAX", "USDT"), ("TRX", "USDT"), ("SOL", "USDT")]
+symbols = [("ETH", "USDT"), ("BTC", "USDT"), ("XLM", "USDT"), ("GALAX", "USDT"), ("TRX", "USDT"), ("SOL", "USDT"), ("SHIB", "USDT"), ("SUI", "USDT")]
 
 for symbol in symbols:
     print(f"Kucoin {symbol}", k.get_course(*symbol))

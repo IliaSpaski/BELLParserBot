@@ -1,7 +1,23 @@
 import asyncio
 import logging
 import config
+import threading
+import time
 from bot_helper import get_pair
+from tokens import tokens
+from itertools import combinations
+
+from api import (
+    KucoinAPI,
+    HuobiGlobalAPI,
+    MEXCAPI,
+    GateIoAPI,
+    BinanceAPI,
+    OKXAPI,
+    ByBitAPI,
+)
+
+
 
 from aiogram import Bot, Dispatcher, Router, types
 from aiogram.filters import Command, CommandObject
@@ -50,7 +66,7 @@ async def command_start_handler(message: Message) -> None:
     # method automatically or call API method directly via
     # Bot instance: `bot.send_message(chat_id=message.chat.id, ...)`
     # await message.answer(
-    await message.answer(f"""Привет, <b>{message.from_user.full_name}</b>, я межбиржевый парсер-бот. По запросу токена я могу вывести актуальную информацию о нем и его цене. Также вы можете подписаться на рассылку курсов.
+    await message.answer(f"""Привет, <b>{message.from_user.full_name}</b>, я межбиржевый парсер-бот, в рабочем состоянии я вывожу информацию о тех биржах, на которых разница в цене токенов превышает 3%. По запросу токена я могу вывести актуальную информацию о нем и его цене. Также вы можете подписаться на рассылку курсов.
     
 <b>➕ Команды:</b>
 • <u>/start</u> - перезапустить бота
@@ -117,4 +133,47 @@ if __name__ == "__main__":
     asyncio.run(main())
 
 
-   
+
+
+
+
+
+# insert your Telegram Bot API token here
+bot = Bot("TOKEN")
+
+k = KucoinAPI()
+h = HuobiGlobalAPI()
+m = MEXCAPI()
+g = GateIoAPI()
+b = BinanceAPI()
+o = OKXAPI()
+by = ByBitAPI()
+
+API_LISTS = [k, h, m, g, b, o, by]
+EXCHANGE_NAMES = ["Kucoin", "HuobiGlobal", "MEXC", "GateIO", "Binance", "OKX", "ByBit"]
+
+
+# функция, которая будет выполняться в фоновом режиме
+def start_background_task():
+    while True:
+        for symbol in tokens:
+            results = [API.get_course(*symbol) for API in API_LISTS]
+            prices = [(get_exchange_name(x, results), x["price"], symbol) for x in results]
+
+            # iterate through combinations
+            for c in combinations(prices, 2):
+                if None in [c[0][1], c[1][1]]:
+                    # at least one price is not defined
+                    continue
+                c = list(sorted(c, key=lambda x: x[1]))
+                if c[1][1] * 100 / c[0][1] >= 103:
+                    # send message to Telegram
+                    message = f"{c[0][0]}({c[0][1]}) -> {c[1][0]}({c[1][1]})\nSymbol: {c[0][2]}"
+                    # Обязательно замените "your_telegram_bot_api_token_here"на свой фактический токен Telegram Bot API и "your_chat_id_here"идентификатор чата, в котором вы хотите получать уведомления.
+                    bot.send_message(chat_id="your_chat_id_here", text=message)
+
+        time.sleep(60)
+
+
+# запуск функции в отдельном потоке
+threading.Thread(target=start_background_task).start()
