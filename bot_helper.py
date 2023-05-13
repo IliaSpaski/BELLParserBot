@@ -72,8 +72,24 @@ def get_mail_message() -> str:
                 continue
             c = list(sorted(c, key=lambda x: x[1]["price"])) # this guarantees that price_1 <= price_2 in the pair
             if (profit := (c[1][1]["price"] * 100 / c[0][1]["price"])) >= 103: # * 100 for fix non-integer division issues
-
-                MESSAGE += "-" * 5 + f"\n<b>🔔</b> {'-'.join(c[0][2])} [{profit - 100}%] \n\nPRICE / BID / ASK\nBUY: {c[0][0]} | ({c[0][1]}$)\nSELL: {c[1][0]} | ({c[1][1]}$)\n\n"
+                # Вычислить разницу между bid и ask для каждой биржи по формуле (ask - bid) / ask * 100.
+                ask_bid_diff = (c[1][1]["ask"] - c[0][1]["bid"]) / c[0][1]["bid"] * 100
+                # Удалены скобочки {'price': 1.27824e-06, 'bid': 1.3065e-06, 'ask': 1.3084e-06}$   Нужный формат - PRICE / BID / ASK
+                Price_Buy = c[0][1]["price"]
+                Bid_Buy = c[0][1]["bid"]
+                Ask_Buy = c[0][1]["ask"]
+                Price_Sell = c[1][1]["price"]
+                Bid_Sell = c[1][1]["bid"]
+                Ask_Sell = c[1][1]["ask"]
+                # Цвета для % в сообщение зеленый 3-5% желтый 5.01-9 % красный 9.01-выше %
+                if 103 <= profit < 105:
+                    MESSAGE += "-" * 5 + f"\n<b>🔔</b> {'-'.join(c[0][2])} [{profit - 100:.2f}%]  🟢🟢🟢 \n\nPRICE / BID / ASK\nBUY: {c[0][0]} | {Price_Buy:.3f}$ / {Bid_Buy:.3f}$ / {Ask_Buy:.3f}$\nSELL: {c[1][0]} | {Price_Sell:.3f}$ / {Bid_Sell:.3f}$ / {Ask_Sell:.3f}$\n% разница ASK (SELL) / BID (BUY) для пары цен: [{ask_bid_diff:.2f}%]\n\n"
+                elif 105 <= profit < 109:
+                    MESSAGE += "-" * 5 + f"\n<b>🔔</b> {'-'.join(c[0][2])} [{profit - 100:.2f}%]  🟡🟡🟡 \n\nPRICE / BID / ASK\nBUY: {c[0][0]} | {Price_Buy:.3f}$ / {Bid_Buy:.3f}$ / {Ask_Buy:.3f}$\nSELL: {c[1][0]} | {Price_Sell:.3f}$ / {Bid_Sell:.3f}$ / {Ask_Sell:.3f}$\n% разница ASK (SELL) / BID (BUY) для пары цен: [{ask_bid_diff:.2f}%]\n\n"
+                elif 109 <= profit:   
+                    MESSAGE += "-" * 5 + f"\n<b>🔔</b> {'-'.join(c[0][2])} [{profit - 100:.2f}%]  🔴🔴🔴 \n\nPRICE / BID / ASK\nBUY: {c[0][0]} | {Price_Buy:.3f}$ / {Bid_Buy:.3f}$ / {Ask_Buy:.3f}$\nSELL: {c[1][0]} | {Price_Sell:.3f}$ / {Bid_Sell:.3f}$ / {Ask_Sell:.3f}$\n% разница ASK (SELL) / BID (BUY) для пары цен: [{ask_bid_diff:.2f}%]\n\n"
+                 
+                # MESSAGE += "-" * 5 + f"\n<b>🔔</b> {'-'.join(c[0][2])} [{profit - 100}%] \n\nPRICE / BID / ASK\nBUY: {c[0][0]} | {c[0][1]}$\nSELL: {c[1][0]} | {c[1][1]}$\n\n"
 
                 # MESSAGE += "-" * 5 + f"\n<b>Symbol:</b> {' в сравнении с курсом '.join(c[0][2])}\n<b>Method:</b> {c[0][0]}({c[0][1]}$) -> {c[1][0]}({c[1][1]}$)\n<b>BID/ASK ({c[0][0]}):</b> {c[0][1]['bid']}/{c[0][1]['ask']}\n<b>BID/ASK ({c[1][0]}):</b> {c[1][1]['bid']}/{c[1][1]['ask']}\n<b>Profit:</b> {profit - 100}%\n\n"
     

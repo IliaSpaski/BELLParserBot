@@ -138,7 +138,7 @@ def start_background_task():
     while True:
         msg = get_mail_message()
         print("Received data, processing.....")
-        # got data
+        # got data  
         if msg: 
             send_tg_message(CHAT, TOKEN, msg)
             # bot.send_message(CHAT, msg)
