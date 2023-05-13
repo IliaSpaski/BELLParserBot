@@ -1,9 +1,16 @@
 {
-    "telegram": {
-        "masters": [1],
-        "token": "42:NeverGonnaGiveYouUp",
-        "chat": -42,
-        "link": "https://t.me/nac_bell_bot",
-        "mentions": "@difhel @wg900"
+    "prod": {
+        "telegram": {
+            "masters": [1],
+            "token": "42:NeverGonnaGiveYouUp",
+            "chat": -42,
+            "link": "https://t.me/nac_bell_bot",
+            "mentions": "@difhel @wg900"
+        },
+        "logic": {
+            "min_green_alert": 103,
+            "min_yellow_alert": 105,
+            "min_red_alert": 109
+        }
     }
 }
