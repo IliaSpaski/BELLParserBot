@@ -83,6 +83,9 @@ async def command_start_handler(message: Message) -> None:
 async def command_is_alive_handler(message: Message) -> None:
     await message.answer("🟢 В работе")
 
+@dispatcher.message(Command(commands=["Bell"]))
+async def command_is_alive_handler(message: Message) -> None:
+    await message.answer("Fack you Jasper")
 
 @dispatcher.message(Command(commands=["get_chat_id"]))
 async def command_is_alive_handler(message: Message) -> None:
@@ -95,7 +98,7 @@ async def command_is_alive_handler(message: Message,  command: CommandObject) ->
         return await message.answer("🔴 Укажите один или два токена в верхнем регистре через пробел. Пример использования - /start")
     symbol = command.args.split()
     if len(symbol) > 2:
-        return await message.answer("🔴 Укажите один или два токена в верхнем регистре через пробел. Пример использования - /start")
+        return await message.answer("🔴 Укажите один или два токена в верхнем регистре через пробел. Пример использования - /start")    
     if len(symbol) == 1:
         symbol.append("USDT") # 1 валюта - добавляем USDT в пару
     # ЭТО НЕ ТЕ КНОПКИ!
