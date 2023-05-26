@@ -7,7 +7,7 @@ Test algorithm file
 
 from tokens import tokens
 from itertools import combinations
-from api import (
+from .api import (
     KucoinAPI,
     HuobiGlobalAPI,
     MEXCAPI,
@@ -30,8 +30,11 @@ API_LISTS = [k, h, m, g, b, o, by]
 EXCHANGE_NAMES = ["Kucoin", "HuobiGlobal", "MEXC", "GateIO", "Binance", "OKX", "ByBit"]
 
 
-def get_exchange_name(x: dict, results: list[dict]):
-    return EXCHANGE_NAMES[results.index(x)]
+def get_exchange_name(x: dict, results: list[dict]) -> str:
+    index = results.index(x)
+    if x["price"] is not None:
+        return EXCHANGE_NAMES[index]
+    return ""
 
 
 for symbol in tokens:
@@ -46,4 +49,3 @@ for symbol in tokens:
         c = list(sorted(c, key=lambda x: x[1]))
         if c[1][1] * 100 / c[0][1] >= 103:
             print(c, symbol)
-    

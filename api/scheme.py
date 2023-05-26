@@ -1,6 +1,6 @@
 from typing import Any
 import requests
-
+import json
 
 class API:
     def __init__(self, name: str, token: str | None, api_base_url: str) -> None:
@@ -17,12 +17,16 @@ class API:
         raise NotImplemented()
 
     def _request_get(self, endpoint: str, params: dict[str, Any]):
-        """
-        Service method to execute GET response. Returns JSON-object
-        """
-        req = requests.get(self.api_base_url + endpoint, params=params)
-        return req.json()
-
+        try:
+            """
+            Service method to execute GET response. Returns JSON-object
+            """
+            req = requests.get(self.api_base_url + endpoint, params=params)
+            return req.json()
+        except json.JSONDecodeError as e:
+            print("Error decoding JSON response:", e)
+            return {}  # or handle the error in an appropriate way
+    
     def _request_post(self, endpoint: str, body: dict[str, Any]):
         """
         Service method to execute GET response. Returns JSON-object

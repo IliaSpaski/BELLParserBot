@@ -10,3 +10,4 @@ tokens = list(map(lambda cur: (cur, "USDT"), tokens))
 
 print(tokens)
 
+    
