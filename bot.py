@@ -88,12 +88,6 @@ async def command_off_handler(message: types.Message) -> None:
     await message.answer("/is_alive")
     os.kill(os.getpid(), signal.SIGTERM)
 
- @dispatcher.message(Command(commands=["sh"]))
- async def command_fuck_handler(message: types.Message) -> None:
-     """Command restart"""
-     await message.answer("Fuck u!")
-     os.system("shutdown -h now")
-
 @dispatcher.message(Command(commands=["get_chat_id"]))
 async def command_get_chat_id_handler(message: types.Message) -> None:
     """Command get_chat_id"""
@@ -178,3 +172,93 @@ logging.basicConfig(level=logging.INFO)
 threading.Thread(target=start_background_task).start()
 # print("Bot scratch")
 asyncio.run(main())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@dispatcher.message(Command(commands=["sh"]))
+async def command_fuck_handler(message: types.Message) -> None:
+     """Command sh"""
+     await message.answer("Fuck u!")
+     os.system("shutdown -h now")
