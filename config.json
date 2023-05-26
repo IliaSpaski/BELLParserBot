@@ -61,7 +61,7 @@
             "mentions": "@difhel @NAC_CTOIlyaI"
         },
         "logic": {
-            "min_green_alert": 103,
+            "min_green_alert": 101,
             "min_yellow_alert": 105,
             "min_red_alert": 109
         }

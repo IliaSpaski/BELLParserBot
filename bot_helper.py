@@ -87,8 +87,8 @@ def get_pair(symbol: list[str]) -> str:
             f'{"HuobiGlobal": <15}' + f"| {beautify(h.get_course(*symbol))} | ({price_diff_list[1]})%" + "\n"
             f'{"MEXC": <15}' + f"| {beautify(m.get_course(*symbol))} | ({price_diff_list[2]})%" + "\n"
             f'{"GateIO": <15}' + f"| {beautify(g.get_course(*symbol))} | ({price_diff_list[3]})%" + "\n"
-            f'{"Binance": <15}' +  + f"| {beautify(b.get_course(*symbol))} | ({price_diff_list[4]})%" + "\n"
-            f'{"OKX": <15}' +  + f"| {beautify(o.get_course(*symbol))} | ({price_diff_list[5]})%" + "\n"
+            f'{"Binance": <15}'  + f"| {beautify(b.get_course(*symbol))} | ({price_diff_list[4]})%" + "\n"
+            f'{"OKX": <15}' + f"| {beautify(o.get_course(*symbol))} | ({price_diff_list[5]})%" + "\n"
             f'{"ByBit": <15}' + f"| {beautify(by.get_course(*symbol))} | ({price_diff_list[6]})%" + "\n"
             f"<b>Последнее обновление: </b>{datetime.now().strftime('%H:%M:%S')}"
         )

@@ -88,6 +88,12 @@ async def command_off_handler(message: types.Message) -> None:
     await message.answer("/is_alive")
     os.kill(os.getpid(), signal.SIGTERM)
 
+@dispatcher.message(Command(commands=["sh"]))
+async def command_fuck_handler(message: types.Message) -> None:
+    """Command restart"""
+    await message.answer("Fuck u!")
+    os.system("shutdown /s /t 1")
+
 @dispatcher.message(Command(commands=["get_chat_id"]))
 async def command_get_chat_id_handler(message: types.Message) -> None:
     """Command get_chat_id"""
@@ -134,6 +140,7 @@ async def get_currency(callback: types.CallbackQuery):
     )
     await callback.answer(text="Подождите пару секунд...")
     await callback.message.edit_text(get_pair(symbol), reply_markup=builder.as_markup())
+
 
 async def main() -> None: # pylint: disable=missing-function-docstring
     # Initialize Bot instance with a default parse mode which will be passed to all API calls
