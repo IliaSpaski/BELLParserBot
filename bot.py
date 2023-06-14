@@ -4,6 +4,7 @@ import logging
 import threading
 import os
 import signal
+import time
 from datetime import datetime
 from typing import Any, Awaitable, Callable
 from aiogram import Bot, Dispatcher, types
@@ -17,7 +18,9 @@ CONFIG = config.Config()
 TG = CONFIG.get("telegram")
 MASTERS = TG["masters"]
 TOKEN = TG["token"]
+LOG_CHAT = TG["log_chat"]
 CHAT = TG["chat"]
+
 
 # All handlers should be attached to the Router (or Dispatcher)
 dispatcher = Dispatcher()
@@ -146,19 +149,27 @@ async def main() -> None: # pylint: disable=missing-function-docstring
 # функция, которая будет выполняться в фоновом режиме
 def start_background_task():
     """Function to start background parsing"""
+    count = 0;
+    error = 0
     # print("I'm starting to parse the exchanges, get ready!")
     while True:
         msg = get_mail_message()
         # print("Received data, processing.....")
         # got data
         if msg:
-            send_tg_message(CHAT, TOKEN, msg)
+            send_tg_message(LOG_CHAT, TOKEN, msg + f"\n<i>Без перезагрузки выведенo: <b>{count}</b> итераций</i>\n")
+            time.sleep(3)
+            count = (count + 1)
+            print(f"!!!!!!!!!!!Count: {count}!!!!!!!!!!!")
+            print(f"!!!!!!!!!!!ERROR: {error}!!!!!!!!!!!")
             # bot.send_message(CHAT, msg)
         else:
-            ...
+            time.sleep(1)
+            count = 0
+            error = (error + 1)
             # print("The received data is empty, no matches were found, I start processing again..")
             # got data is empty
-        # time.sleep(10)
+
 
 
 # if __name__ == "__starter__" or True:

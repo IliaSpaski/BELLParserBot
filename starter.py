@@ -6,12 +6,14 @@ import sys
 from bot_helper import send_tg_message
 from config import Config
 
+# Constants
+
 CONFIG = Config()
 TG = CONFIG.get("telegram")
 MASTERS = TG["masters"]
 TOKEN = TG["token"]
-LOGCHAT = TG["log_chat"]
-
+LOG_CHAT = TG["log_chat"]
+CHAT = TG["chat"]
 
 while True:
     try:
@@ -20,4 +22,4 @@ while True:
         print("Bot restarted")
     except Exception as e: # pylint: disable=broad-exception-caught
         print(f"An error occurred: {e}")
-        send_tg_message(LOGCHAT, TOKEN, f"🟥🟥🟥\nAn error occurred: {e}")
+        send_tg_message(LOG_CHAT, TOKEN, f"🟥🟥🟥\nAn error occurred: {e}")
