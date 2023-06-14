@@ -9,5 +9,4 @@ with open("tokens.json", encoding="utf-8") as f:
 tokens = list(map(lambda cur: (cur, "USDT"), tokens))
 
 print(tokens)
-
     
