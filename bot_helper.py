@@ -97,6 +97,7 @@ def get_pair(symbol: list[str]) -> str:
         # raise e
         res = f"\n🔴 Ошибка\n<b>Последнее обновление: </b>{datetime.now().strftime('%H:%M:%S')}"
         return res
+    
 
 def process_token(token):
     MESSAGE = "" # list to store the results
