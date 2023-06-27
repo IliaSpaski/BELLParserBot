@@ -149,16 +149,17 @@ async def main() -> None: # pylint: disable=missing-function-docstring
 # функция, которая будет выполняться в фоновом режиме
 def start_background_task():
     """Function to start background parsing"""
-    count = 0;
-    error = 0
+    count = 1;
+    error = 0   
     # print("I'm starting to parse the exchanges, get ready!")
     while True:
         msg = get_mail_message()
         # print("Received data, processing.....")
         # got data
         if msg:
-            send_tg_message(LOG_CHAT, TOKEN, msg + f"\n<i>Без перезагрузки выведенo: <b>{count}</b> итераций</i>\n")
-            time.sleep(3)
+            send_tg_message(LOG_CHAT, TOKEN, msg + f"<i>Без перезагрузки выведенo: <b>{count}</b> итераций</i>\n")
+            print("time.sleep(30)")
+            time.sleep(10)
             count = (count + 1)
             print(f"!!!!!!!!!!!Count: {count}!!!!!!!!!!!")
             print(f"!!!!!!!!!!!ERROR: {error}!!!!!!!!!!!")

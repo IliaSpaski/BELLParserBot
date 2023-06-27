@@ -144,20 +144,20 @@ def process_token(token):
             ask_sell = c[1][1]["ask"]
             # Colors for % in the message: green 3-5%, yellow 5.01-9%, red 9.01 and above %
             emojis = (
-                "🟩🟩🟩🟩🟩🟩"
+                "🟩🟩🟩"
                 if (MIN_GREEN_ALERT <= profit < MIN_YELLOW_ALERT)
                 else (
-                    "🟨🟨🟨🟨🟨🟨"
+                    "🟨🟨🟨"
                     if (MIN_YELLOW_ALERT <= profit < MIN_RED_ALERT)
-                    else "🟥🟥🟥🟥🟥🟥"
+                    else "🟥🟥🟥"
                 )
             )
             pre_msg = (
-                f"\n🔔 ══╣<b>{'-'.join(c[0][2])}</b>╠════╣<strong>{profit - 100:.2f}%</strong>╠══🔔 {emojis}\n"
+                f"\n{emojis}🔔 ══╣<b>{'-'.join(c[0][2])}</b>╠════╣<strong>{profit - 100:.2f}%</strong>╠══🔔{emojis}\n"
                 f"════════════<b>PRICE/BID/ASK</b>════════════\n"
                 f"  \n"
                 f"BUY: <b><i>{c[0][0]}</i></b> | {price_buy:.8f}$ / <b><i>{bid_buy:.10f}$</i></b> / {ask_buy:.4f}$\n"
-                f" ———————————————————————————— \n"
+                f"  \n"
                 f"SELL: <b><i>{c[1][0]}</i></b> | {price_sell:.8f}$ / {bid_sell:.4f}$ / <b><i>{ask_sell:.10f}$</i></b>\n"
                 f"_______________________________\n"
                 f"% ASK(SELL) / BID(BUY): <strong>[{ask_bid_diff:.2f}%]</strong>\n"
@@ -199,7 +199,7 @@ def get_mail_message() -> str:
     threads = []
     results = []
     count = 0
-
+    countF = 0
 
 
     for token in tokens:
@@ -218,6 +218,7 @@ def get_mail_message() -> str:
     # Wait for all threads to finish
     for thread in threads:
         thread.join()
+        countF = (countF + 1)
         print("Wait for all threads to finish")
 
     # Collect messages from the results of sub-functions
@@ -225,8 +226,8 @@ def get_mail_message() -> str:
         MESSAGE += result
         count = (count + 1)
         # print("Collect messages from the results of sub-functions")
-
-    return MESSAGE + f"\n<b>Информация выведена из буфера: </b>{datetime.now().strftime('%H:%M:%S')}\n<i>Создано процессов: <b>{count}</b></i>\n"
+    res = (78 - count)
+    return MESSAGE + f"\n<b>Информация выведена из буфера: </b>{datetime.now().strftime('%H:%M:%S')}\n<i>Создано процессов: <b>{count}</b></i>\n<i>Завершено процессов: <b>{countF}</b></i>\n<i>Ошибок вызвано в обработке - <b>{res}</b></i>\n"
 
 
 def send_tg_message(chat: int, token: str, msg: str) -> None:
